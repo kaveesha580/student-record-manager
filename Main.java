@@ -7,6 +7,7 @@ addStudent("Alice");
 addStudent("Bob");
 viewStudents();
 deleteStudent("Alice");
+countStudents();
 }
 
 static void addStudent(String name) {
@@ -24,5 +25,9 @@ System.out.println(s);
 static void deleteStudent(String name) {
 students.remove(name);
 System.out.println(name + " removed.");
+}
+
+static void countStudents() {
+System.out.println("Total students: " + students.size());
 }
 }
