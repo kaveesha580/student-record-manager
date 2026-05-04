@@ -1,45 +1,65 @@
 import java.util.ArrayList;
+
 public class Main {
-static ArrayList<String> students = new ArrayList<>();
-public static void main(String[] args) {
-System.out.println("Student Record Manager");
-addStudent("Alice");
-addStudent("Bob");
-viewStudents();
-deleteStudent("Alice");
-countStudents();
-updateStudent("Bob", "Robert");
-}
 
-static void addStudent(String name) {
-students.add(name);
-System.out.println(name + " added.");
-}
+    static ArrayList<String> students = new ArrayList<>();
 
-static void viewStudents() {
-System.out.println("Student List:");
-for (String s : students) {
-System.out.println(s);
-}
-}
+    public static void main(String[] args) {
+        System.out.println("Student Record Manager");
+        addStudent("Alice");
+        addStudent("Bob");
+        viewStudents();
+        deleteStudent("Alice");
+        countStudents();
+        searchStudent("Bob");
+        updateStudent("Bob", "Robert");
+    }
 
-static void deleteStudent(String name) {
-students.remove(name);
-System.out.println(name + " removed.");
-}
+    static void addStudent(String name) {
+        students.add(name);
+        System.out.println(name + " added.");
+    }
 
-static void countStudents() {
-System.out.println("Total students: " + students.size());
-}
-
-static void updateStudent(String oldName, String newName) {
-    for (int i = 0; i < students.size(); i++) {
-        if (students.get(i).equalsIgnoreCase(oldName)) {
-            students.set(i, newName);
-            System.out.println(oldName + " updated to " + newName);
-            return;
+    static void viewStudents() {
+        System.out.println("Student List:");
+        for (String s : students) {
+            System.out.println(s);
         }
     }
-    System.out.println(oldName + " not found.");
 
+    static void deleteStudent(String name) {
+        students.remove(name);
+        System.out.println(name + " removed.");
+    }
+
+    static void countStudents() {
+        System.out.println("Total students: " + students.size());
+    }
+
+    static void updateStudent(String oldName, String newName) {
+        for (int i = 0; i < students.size(); i++) {
+            if (students.get(i).equalsIgnoreCase(oldName)) {
+                students.set(i, newName);
+                System.out.println(oldName + " updated to " + newName);
+                return;
+            }
+        }
+        System.out.println(oldName + " not found.");
+
+        }
+
+        static void searchStudent(String name) {
+    boolean found = false;
+
+    for (String s : students) {
+        if (s.equalsIgnoreCase(name)) {
+            System.out.println(name + " found.");
+            found = true;
+        }
+    }
+
+    if (!found) {
+        System.out.println(name + " not found.");
+    }
 }
+    }
