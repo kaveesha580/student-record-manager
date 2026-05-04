@@ -8,6 +8,7 @@ addStudent("Bob");
 viewStudents();
 deleteStudent("Alice");
 countStudents();
+updateStudent("Bob", "Robert");
 }
 
 static void addStudent(String name) {
@@ -30,4 +31,15 @@ System.out.println(name + " removed.");
 static void countStudents() {
 System.out.println("Total students: " + students.size());
 }
+
+static void updateStudent(String oldName, String newName) {
+    for (int i = 0; i < students.size(); i++) {
+        if (students.get(i).equalsIgnoreCase(oldName)) {
+            students.set(i, newName);
+            System.out.println(oldName + " updated to " + newName);
+            return;
+        }
+    }
+    System.out.println(oldName + " not found.");
+
 }
